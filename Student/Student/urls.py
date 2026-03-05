@@ -22,6 +22,7 @@ from rest_framework.authtoken import views as view1
 router=DefaultRouter()
 router.register('student',views.StudentView)
 router.register('users',views.UserView)
+router.register('contact', views.ContactView)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -30,7 +31,7 @@ urlpatterns = [
     path('student/course/<str:course_name>/', views.filter_by_course),
     path('student/age/<int:age>/', views.filter_by_age),
     path('student/search/<str:keyword>/', views.search_by_name),
-    path('contacts/check/<str:mobile_number>/', views.check_mobile_number),
+    path('contact/check/<str:mobile_number>/', views.check_mobile_number),
 ]
 
 

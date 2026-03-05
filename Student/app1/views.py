@@ -5,7 +5,7 @@ from app1.serializers import StudentSerializer
 
 from rest_framework import viewsets
 class StudentView(viewsets.ModelViewSet):
-    # permission_classes=[IsAuthenticated]
+    permission_classes=[IsAuthenticated]
     queryset=Student.objects.all()
     serializer_class=StudentSerializer
 from app1.serializers import UserSerializer
@@ -35,6 +35,11 @@ def search_by_name(request, keyword):
     students = Student.objects.filter(name__icontains=keyword)
     serializer = StudentSerializer(students, many=True)
     return Response(serializer.data)
+from app1.models import Contact
+from app1.serializers import ContactSerializer
+class ContactView(viewsets.ModelViewSet):
+    queryset = Contact.objects.all()
+    serializer_class = ContactSerializer
 
 from rest_framework.views import APIView
 from rest_framework.response import Response
@@ -43,7 +48,7 @@ from app1.serializers import ContactSerializer
 @api_view(['GET'])
 def check_mobile_number(request, mobile_number):
     try:
-        contact = Contacts.objects.get(mobile_number=mobile_number)
+        contact = Contact.objects.get(mobile_number=mobile_number)
         return Response({"message": "Mobile number already registered."})
-    except Contacts.DoesNotExist:
+    except Contact.DoesNotExist:
         return Response({"message": "Mobile number not found."})
